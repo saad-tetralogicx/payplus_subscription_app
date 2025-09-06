@@ -38,7 +38,7 @@ class KlaviyoController extends Controller
 
         $session = $this->helper->getShop($request);
         $setting = Setting::where('session_id', $session->id)->first();
-        if($setting == null){
+        if ($setting == null) {
             $setting = new Setting();
         }
 
@@ -79,7 +79,7 @@ class KlaviyoController extends Controller
         $session = $this->helper->getShop($request);
         $setting = Setting::where('session_id', $session->id)->first();
 
-        if($setting == null){
+        if ($setting == null) {
             $setting = new Setting();
         }
 
@@ -119,7 +119,7 @@ class KlaviyoController extends Controller
 
         $session = $this->helper->getShop($request);
         $setting = Setting::where('session_id', $session->id)->first();
-        if($setting == null){
+        if ($setting == null) {
             $setting = new Setting();
         }
 
@@ -141,11 +141,11 @@ class KlaviyoController extends Controller
         }
 
         $allSenders = null;
-        if(isset($senderFrom->results) && !empty($senderFrom->results)){
+        if (isset($senderFrom->results) && !empty($senderFrom->results)) {
             $allSenders = $senderFrom->results;
         }
 
-        if($allSenders == null){
+        if ($allSenders == null) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'No authentic sender exist so create authentic sender sendgrid account!'
@@ -167,7 +167,7 @@ class KlaviyoController extends Controller
 
         $session = $this->helper->getShop($request);
         $setting = Setting::where('session_id', $session->id)->first();
-        if($setting == null){
+        if ($setting == null) {
             $setting = new Setting();
         }
         $setting->sendgrid_status = isset($request->sendgrid_status) && $request->sendgrid_status != '' ? intval($request->sendgrid_status) : 0;
@@ -183,7 +183,7 @@ class KlaviyoController extends Controller
 
         $session = $this->helper->getShop($request);
         try {
-            $setting = Setting::where('session_id', $session->id)->where('klaviyo_status',1)->whereNotNull('klaviyo_api_keys')->first();
+            $setting = Setting::where('session_id', $session->id)->where('klaviyo_status', 1)->whereNotNull('klaviyo_api_keys')->first();
 
             if (isset($setting) && isset($setting->klaviyo_api_keys) && $setting->klaviyo_api_keys != "") {
                 $data = [
@@ -260,13 +260,11 @@ class KlaviyoController extends Controller
             $response = json_decode($response, false);
 
             return $response;
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             $error_log = new ErrorMessage();
             $error_log->message = 'klaviyo 333  $exception' . $exception->getMessage();
             $error_log->save();
         }
-
-
     }
 
     public function createOmniSendEvent(Request $request)
@@ -274,7 +272,7 @@ class KlaviyoController extends Controller
 
         $session = $this->helper->getShop($request);
         try {
-            $setting = Setting::where('session_id', $session->id)->where('omnisend_status',1)
+            $setting = Setting::where('session_id', $session->id)->where('omnisend_status', 1)
                 ->whereNotNull('omnisend_api_keys')->first();
 
             if (isset($setting) && isset($setting->omnisend_api_keys) && $setting->omnisend_api_keys != "") {
@@ -288,25 +286,25 @@ class KlaviyoController extends Controller
                     "eventName" => "added product to cart 2",
                     "version" => "",
                     "origin" => "api",
-//                    "properties" => []
+                    //                    "properties" => []
                 ];
 
                 //            omnisend event
-//                $setting = Setting::where('session_id', $session->id)->where('omnisend_status',1)->whereNotNull('omnisend_api_keys')->first();
-//                if (isset($setting) && isset($setting->omnisend_api_keys) && $setting->omnisend_api_keys != "") {
-//                    $mail_title = "Card declined";
-//                    try {
-//                        $klaviyo_controller = new KlaviyoController();
-//                        $data = $klaviyo_controller->OmniSendData($session, 'gid://shopify/SubscriptionContract/30067916862'
-//                            , 6964105773118, $mail_title);
-//
-//                        if(!empty($data)){
-//                            $res = $klaviyo_controller->triggerOmniSendEvent($data, $setting);
-//                        }
-//                    } catch (\Exception $exception) {
-//
-//                    }
-//                }
+                //                $setting = Setting::where('session_id', $session->id)->where('omnisend_status',1)->whereNotNull('omnisend_api_keys')->first();
+                //                if (isset($setting) && isset($setting->omnisend_api_keys) && $setting->omnisend_api_keys != "") {
+                //                    $mail_title = "Card declined";
+                //                    try {
+                //                        $klaviyo_controller = new KlaviyoController();
+                //                        $data = $klaviyo_controller->OmniSendData($session, 'gid://shopify/SubscriptionContract/30067916862'
+                //                            , 6964105773118, $mail_title);
+                //
+                //                        if(!empty($data)){
+                //                            $res = $klaviyo_controller->triggerOmniSendEvent($data, $setting);
+                //                        }
+                //                    } catch (\Exception $exception) {
+                //
+                //                    }
+                //                }
 
                 $res = $this->triggerOmniSendEvent($data, $setting);
                 if (isset($res->error)) {
@@ -356,15 +354,13 @@ class KlaviyoController extends Controller
             curl_close($curl);
 
             $response = json_decode($response, false);
-dd($response,$setting->omnisend_api_keys,$data);
+            dd($response, $setting->omnisend_api_keys, $data);
             return $response;
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             $error_log = new ErrorMessage();
             $error_log->message = 'omnisend 333  $exception' . $exception->getMessage();
             $error_log->save();
         }
-
-
     }
 
     public function getOmniSendAuthentication($privateKey = null, $search = null)
@@ -393,7 +389,6 @@ dd($response,$setting->omnisend_api_keys,$data);
         $response = json_decode($response, false);
 
         return $response;
-
     }
 
     public function getSendgridAuthentication($privateKey = null)
@@ -423,7 +418,6 @@ dd($response,$setting->omnisend_api_keys,$data);
         $response = json_decode($response, false);
 
         return $response;
-
     }
 
     public function sendgridAuthenticSender($privateKey = null)
@@ -453,7 +447,6 @@ dd($response,$setting->omnisend_api_keys,$data);
         $response = json_decode($response, false);
 
         return $response;
-
     }
 
     public function getAndSearchProfile($privateKey = null, $search = null)
@@ -463,7 +456,6 @@ dd($response,$setting->omnisend_api_keys,$data);
 
         if (isset($search)) {
             $filter = 'equals(email,"' . $search . '")';
-
         }
 
         $curl = curl_init();
@@ -511,7 +503,7 @@ dd($response,$setting->omnisend_api_keys,$data);
                     }
                 }
 
-                if(isset($subscription)){
+                if (isset($subscription)) {
                     $shop_name = isset($session) && isset($session->shop_name) ? $session->shop_name : null;
                     $first_name = isset($subscription) ? optional($subscription->customer)->firstName : null;
                     $last_name = isset($subscription) ? optional($subscription->customer)->lastName : null;
@@ -519,7 +511,8 @@ dd($response,$setting->omnisend_api_keys,$data);
 
                     $subscription_link = null;
                     if (isset($dbSubscription)) {
-                        if ($mail_title == 'Cancellation alert' || $mail_title == 'Subscription rescheduled'
+                        if (
+                            $mail_title == 'Cancellation alert' || $mail_title == 'Subscription rescheduled'
                             || $mail_title == 'Subscription paused'
                             || $mail_title == 'Order skipped'
                             || $mail_title == 'Charge confirmation'
@@ -529,11 +522,10 @@ dd($response,$setting->omnisend_api_keys,$data);
                             $subscriptionId = intval(explode("gid://shopify/SubscriptionContract/", $dbSubscription->shopify_contract_id)[1]);
                             $shopName = explode('.myshopify.com', $session->shop)[0];
                             if (isset($subscriptionId) && $subscriptionId != 0) {
-                                $subscription_link = isset($dbSubscription) ? "https://admin.shopify.com/store/" . $shopName . "/apps/".env('SHOPIFY_APP_HANDLE')."/subscription/subscriptions/$subscriptionId" : null;
+                                $subscription_link = isset($dbSubscription) ? "https://admin.shopify.com/store/" . $shopName . "/apps/" . env('SHOPIFY_APP_HANDLE') . "/subscription/subscriptions/$subscriptionId" : null;
                             }
                         } else {
                             $subscription_link = isset($dbSubscription) ? "https://" . $session->shop . "/account?page=subscription&subscription_id=$dbSubscription->id" : null;
-
                         }
                     }
 
@@ -553,7 +545,7 @@ dd($response,$setting->omnisend_api_keys,$data);
                                     "Shipping Zip" => optional($shipping_address)->zip,
                                     "Next Billing Date" => isset($subscription) && isset($subscription->nextBillingDate)
                                         ? Carbon::createFromTimeString($subscription->nextBillingDate)
-                                            ->format('Y-m-d') : null,
+                                        ->format('Y-m-d') : null,
                                 ],
                                 "metric" => [
                                     "data" => [
@@ -582,10 +574,7 @@ dd($response,$setting->omnisend_api_keys,$data);
                         ]
                     ];
                 }
-
-
             }
-
         } catch (\Exception $exception) {
             $error_log = new ErrorMessage();
             $error_log->message = 'klaviyo 222 paused data $exception' . $exception->getMessage();
@@ -621,7 +610,8 @@ dd($response,$setting->omnisend_api_keys,$data);
 
                     $subscription_link = null;
                     if (isset($dbSubscription)) {
-                        if ($mail_title == 'Cancellation alert' || $mail_title == 'Subscription rescheduled'
+                        if (
+                            $mail_title == 'Cancellation alert' || $mail_title == 'Subscription rescheduled'
                             || $mail_title == 'Subscription paused'
                             || $mail_title == 'Order skipped'
                             || $mail_title == 'Charge confirmation'
@@ -635,7 +625,6 @@ dd($response,$setting->omnisend_api_keys,$data);
                             }
                         } else {
                             $subscription_link = isset($dbSubscription) ? "https://" . $session->shop . "/account?page=subscription&subscription_id=$dbSubscription->id" : null;
-
                         }
                     }
 
@@ -660,7 +649,7 @@ dd($response,$setting->omnisend_api_keys,$data);
                             "Shipping Zip" => optional($shipping_address)->zip,
                             "Next Billing Date" => isset($subscription) && isset($subscription->nextBillingDate)
                                 ? Carbon::createFromTimeString($subscription->nextBillingDate)
-                                    ->format('Y-m-d') : null,
+                                ->format('Y-m-d') : null,
                             "phone_number" => isset($subscription) && isset($subscription->customer) ? optional($subscription->customer)->phone : null,
                             "organization" => optional($shipping_address)->company
                         ]
@@ -676,7 +665,8 @@ dd($response,$setting->omnisend_api_keys,$data);
         return $data;
     }
 
-    public function test_gorgias(Request $request){
+    public function test_gorgias(Request $request)
+    {
         $data = $request->all();
 
         $gorgiasSubdomain = $request->gorgias_subdomain;
@@ -705,7 +695,8 @@ dd($response,$setting->omnisend_api_keys,$data);
         return response()->json(['status' => 'success', 'response' => json_decode($response, false)]);
     }
 
-    public function test_sendgrid(Request $request){
+    public function test_sendgrid(Request $request)
+    {
 
         $session = Session::first();
 
@@ -719,15 +710,14 @@ dd($response,$setting->omnisend_api_keys,$data);
             ->where('shopify_contract_id', $contractId)->first();
         $toEmail = optional($subscription_contract->customer_data)->email;
         $klaviyoCopntroller = new KlaviyoController();
-        return $klaviyoCopntroller->sendGridCommonMailSent($session,$toEmail, $orderId, $contractId, $subscriptionWebNotification, $mail_title);
+        return $klaviyoCopntroller->sendGridCommonMailSent($session, $toEmail, $orderId, $contractId, $subscriptionWebNotification, $mail_title);
 
         $email = new Mail();
         $email->setFrom("haseeb@tetralogicx.com", "Haseeb Butt");
         $email->setSubject("SendGrid API Test");
         $email->addTo("amargul681@gmail.com", "Haseeb Butt");
         $email->addContent("text/html", "<strong>Hello, this is a test email from SendGrid!</strong>");
-
-        $sendgrid = new SendGrid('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');
+        $sendgrid = new SendGrid(env('SENDGRID_API_KEY'));
 
         try {
             $response = $sendgrid->send($email);
@@ -778,7 +768,8 @@ dd($response,$setting->omnisend_api_keys,$data);
     public function sendGridCommonMailSent($session = null, $toEmail = null, $orderId = null, $contractId = null, $subscriptionWebNotification, $mail_title)
     {
         $setting = Setting::where('session_id', $session->id)->first();
-        if (isset($setting) && isset($setting->sendgrid_api_keys)
+        if (
+            isset($setting) && isset($setting->sendgrid_api_keys)
             && isset($setting->sendgrid_status) && $setting->sendgrid_status == 1
             && isset($setting->sendgrid_from_mail) && isset($setting->sendgrid_from_name)
         ) {
@@ -793,7 +784,8 @@ dd($response,$setting->omnisend_api_keys,$data);
             $subscription = null;
             $dbSubscription = null;
 
-            if (isset($contractId) &&
+            if (
+                isset($contractId) &&
                 (
                     $mail_title == 'Out of stock'
                     || $mail_title == 'Subscription activation'
@@ -822,7 +814,7 @@ dd($response,$setting->omnisend_api_keys,$data);
                 $subscriptionWebNotificationData = isset($subscriptionWebNotification) && isset($subscriptionWebNotification->data) ? json_decode($subscriptionWebNotification->data) : null;
 
                 $subject = isset($subscriptionWebNotificationData) && isset($subscriptionWebNotificationData->customizedata)
-                && isset($subscriptionWebNotificationData->customizedata->emailSubject)
+                    && isset($subscriptionWebNotificationData->customizedata->emailSubject)
                     ? $subscriptionWebNotificationData->customizedata->emailSubject : "New Email";
 
                 $shop_name = isset($session) && isset($session->shop_name) ? $session->shop_name : null;
@@ -832,7 +824,8 @@ dd($response,$setting->omnisend_api_keys,$data);
 
                 $subscription_link = null;
                 if (isset($dbSubscription)) {
-                    if ($mail_title == 'Cancellation alert' || $mail_title == 'Subscription rescheduled'
+                    if (
+                        $mail_title == 'Cancellation alert' || $mail_title == 'Subscription rescheduled'
                         || $mail_title == 'Subscription paused'
                         || $mail_title == 'Order skipped'
                         || $mail_title == 'Charge confirmation'
@@ -846,7 +839,6 @@ dd($response,$setting->omnisend_api_keys,$data);
                         }
                     } else {
                         $subscription_link = isset($dbSubscription) ? "https://" . $session->shop . "/account?page=subscription&subscription_id=$dbSubscription->id" : null;
-
                     }
                 }
 
@@ -899,8 +891,5 @@ dd($response,$setting->omnisend_api_keys,$data);
                 }
             }
         }
-
-
     }
-
 }
