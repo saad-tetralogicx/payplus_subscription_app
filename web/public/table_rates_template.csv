@@ -1,0 +1,11 @@
+name,code,desc (max 100chr),country,province,postcode start,postcode end,weight start,weight end,price start,base rate,fixed rate per product,price per kg/lb
+**example ** Free Shipping,,,US,CA,90000,90067,0,50,100,0,,
+**example ** Standard Shipping for local area (0-5lb),,,US,CA,90000,90067,0,5,,10,0.5,
+**example ** Standard Shipping for local area (5-10lb),,,US,CA,90000,90067,5.01,10,,15,0.5,
+**example ** Standard Shipping for local area (10+lb),,,US,CA,90000,90067,10.01,,,20,0.5,
+**example ** Standard Shipping for rest of CA (0-5lb),,,US,CA,,,0,5,,20,0.5,1
+**example ** Standard Shipping for rest of CA (5-10lb),,,US,CA,,,5.01,10,,20,0.5,0.9
+**example ** Standard Shipping for rest of CA (10+lb),,,US,CA,,,10.01,,,20,0.5,0.5
+**example ** Standard Shipping for rest of US (0-5lb),,,US,,,,0,5,,25,0.5,1
+**example ** Standard Shipping for rest of US (5-10lb),,,US,,,,5.01,10,,25,0.5,0.9
+**example ** Standard Shipping for rest of US (10+lb),,,US,,,,10.01,,,25,0.5,0.5

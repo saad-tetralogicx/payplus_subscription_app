@@ -1,0 +1,500 @@
+:root {
+  --select-radio-label: #0042e4;
+  --select-radio-stroke: #474747;
+  --unselected-bg-color: #fcfcfc;
+  --selected-bg-color: rgba(0, 66, 228, 0.1);
+  --subscriptio-bg-color: #2b0056;
+  --discount-bg-color: #6c13fe;
+  --subscription-policy-bg-color: rgba(229, 236, 252, 255);
+  --subscription-benefits-bg-color: rgba(229, 236, 252, 255);
+  --info-box-bg-color: rgba(229, 236, 252, 255);
+  --border-color: rgb(0, 66, 228);
+  --text-color: #000;
+  --price-label-color: rgb(0, 66, 228);
+  --link-color: rgb(71, 71, 71);
+  --selling-plans-text-color: rgb(68, 68, 68);
+  --info-box-text-color: rgb(105, 111, 128);
+  --frequency-text-color: rgb(71, 71, 71);
+  --radio-label-text-color: rgb(71, 71, 71);
+  --tile-option-color: rgb(0, 66, 228);
+  --subscription-label-price-color: rgb(0, 66, 228);
+  --subscription-price-label-prefix-color: rgb(71, 71, 71);
+  --subscription-price-label-color: rgb(71, 71, 71);
+  --subscription-policy-text-color: rgb(105, 111, 128);
+  --subscription-policy-text-main-color: rgb(105, 111, 128);
+  --subscription-benefits-text-color: rgb(105, 111, 128);
+  --subscription-benefits-list-bullet-text-color: rgb(105, 111, 128);
+}
+
+.plan-box {
+  border: none;
+}
+
+.plan-box.selected {
+  background-color: var(--widget-selected-option-bg-color);
+  border: 2px solid var(--widget-selected-option-border-color);
+}
+
+.radio-container.selected .selling-plan-select-container {
+  display: block;
+}
+
+.radio-button-text-wrapper.one {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.radio-label-input.selling-plan-radio-label.checked.not-selected.selling-plan-input-tiles {
+  pointer-events: none;
+  position: absolute;
+  appearance: none;
+  opacity: 0;
+}
+
+.selling-plan-radio-label:after,
+.select-radio-label:after {
+  width: 9px;
+  height: 9px;
+  border-radius: 15px;
+  background-color: var(--widget-unselected-option-bg-color);
+  content: "";
+  display: flex;
+  visibility: visible;
+  border: 3px solid var(--widget-unselected-option-bg-color);
+  box-shadow: 0 0 0 1px var(--widget-radio-button-stroke-color);
+  box-sizing: content-box !important;
+}
+
+.selling-plan-radio-label:checked:after,
+.select-radio-label:checked:after {
+  background-color: var(--widget-radio-button-color);
+}
+
+.select-wrapper select:focus-visible {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.subscription-container {
+  position: relative;
+  overflow: visible;
+  margin-top: 10px;
+}
+
+.subscription-container .subscription-details {
+  cursor: pointer;
+  font-size: var(--widget-details-tooltip-size);
+  color: var(--widget-details-tooltip-color);
+  margin: -5px 0px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.subscription-container .subscription-details svg {
+  fill: var(--widget-details-tooltip-color);
+}
+
+.subscription-container .info-box {
+  display: none;
+  position: absolute;
+  top: 35px;
+  left: 0;
+  background-color: var(--widget-details-box-bg-color);
+  color: var(--info-box-text-color);
+  padding: 15px;
+  border-radius: 8px;
+  z-index: 10;
+  width: 100%;
+  padding-top: 20px;
+}
+
+.subscription-container .info-box::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50px;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid var(--widget-details-box-bg-color);
+}
+
+.info-box p {
+  padding-top: 10px;
+  margin: 0px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 20px;
+  font-size: var(--widget-secondary-text-size);
+  color: var(--widget-details-box-text-color);
+}
+
+.subscription-container:hover .info-box,
+.subscription-container .info-box:hover {
+  display: block;
+}
+
+.subscription-container .info-box .subscription-benefits,
+.subscription-container .info-box .subscription-policy {
+  padding: 0;
+}
+
+.subscription-container .info-box .subscription-policy {
+  margin-top: 10px;
+}
+
+.subscription-container .info-box .subscription-benefits h5,
+.subscription-container .info-box .subscription-policy h5,
+.subscription-benefits h5 {
+  margin: 0px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--widget-details-box-text-color);
+  font-size: 16px;
+}
+
+.selling-plans {
+  display: grid;
+  gap: 10px;
+  color: var(--selling-plans-text-color);
+  margin: auto;
+  max-width: 400px;
+  grid-template-columns: 1fr;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.selling_plans-tiles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: var(--widget-unselected-option-bg-color);
+  border-radius: 8px;
+  padding: 10px;
+  border: 1px solid rgb(180, 184, 199);
+}
+
+.radio-button-text-wrapper {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+}
+
+.radio-label {
+  margin: 0px;
+}
+
+.radio-label-input.selling-plan-radio-label {
+  appearance: none;
+  border: none;
+  background: none;
+}
+
+.radio-label-text {
+  font-size: var(--widget-primary-text-size);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--widget-primary-text-color);
+  display: table-cell;
+  vertical-align: middle;
+  /*text-align: center;*/
+}
+
+.subscription-discount-label-container {
+  display: flex;
+  margin: auto;
+}
+
+.tile-option-price,
+.tile-option-discount {
+  font-size: var(--widget-secondary-text-size);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--widget-secondary-text-color);
+  margin: 2px;
+}
+
+.tile-option-price .original-price {
+  font-size: var(--widget-secondary-text-size);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--widget-primary-text-color);
+  margin: 2px;
+}
+
+.radio-button-text-wrapper-radio {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.radio-button-text-wrapper-radio.radio-label {
+  cursor: pointer;
+  margin-bottom: 0;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--radio-label-text-color);
+}
+
+.radio-label-input.selling-plan-radio-label.checked.not-selected {
+  margin: auto 15px auto auto;
+  min-height: auto;
+  appearance: none;
+  border: none;
+  background: none;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border-radius: 0;
+  display: inline-block;
+}
+
+.subscription-price-label-wrapper {
+  display: flex;
+  gap: 10px;
+}
+
+.subscription-price-label-container {
+  display: flex;
+  justify-content: left;
+  gap: 5px;
+}
+
+.subscription-price-label-container p {
+  margin: 0;
+  padding: 0;
+  display: none;
+  text-decoration: line-through;
+  font-size: var(--widget-primary-text-size);
+  color: var(--widget-original-price-color);
+}
+
+.subscription-label-price {
+  font-style: normal;
+  font-size: var(--widget-primary-text-size);
+  font-weight: 400;
+  color: var(--widget-discounted-price-color);
+}
+
+.radio-container {
+  background-color: var(--widget-unselected-option-bg-color);
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-top: 5px;
+}
+
+.purchase-option-discount-badge {
+  margin-left: 22px;
+  padding: 1px 10px;
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  color: var(--widget-discount-badge-text-color);
+  background-color: var(--widget-discount-badge-bg-color);
+  border-radius: var(--widget-discount-badge-border-radius);
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.selling-plan-select-container {
+  display: none;
+  margin: 10px 0 0 30px;
+}
+
+.frequency-options {
+  display: grid;
+}
+
+.frequency-option {
+  cursor: pointer;
+  margin-bottom: 0px;
+  font-size: var(--widget-secondary-text-size);
+  font-style: normal;
+  font-weight: 400;
+  color: rgb(71, 71, 71);
+  padding: 5px 0px;
+  justify-self: baseline;
+}
+
+.frequency-select-input {
+  margin: auto 15px auto auto;
+  cursor: pointer;
+  min-height: auto;
+  appearance: none;
+  border: none;
+  background: none;
+  width: 11px;
+  height: 11px;
+  padding: 0px;
+  border-radius: 0px;
+  display: inline-block;
+}
+
+.selling-plans-dropdown {
+  text-align: left;
+  display: inline-block;
+  min-width: 150px;
+  width: 100%;
+}
+
+.subscription-price-label-wrapper {
+  display: flex;
+  gap: 10px;
+}
+
+.subscription-label-prefix {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--subscription-price-label-prefix-color);
+}
+
+.subscription-price-label-container {
+  display: flex;
+  justify-content: left;
+}
+
+.select-wrapper p {
+  background-color: var(--widget-dropdown-bg-color);
+  color: var(--text-color);
+  margin: 0px;
+  width: fit-content;
+  font-size: 11px;
+  position: absolute;
+  left: 15%;
+  border-radius: 2px;
+  padding: 0px 4px;
+}
+
+.select-wrapper select {
+  border: 1px solid rgb(71, 71, 71);
+  border-radius: 3px;
+  background: var(--widget-dropdown-bg-color);
+  margin: 8px auto;
+  padding: 10px;
+  width: 100%;
+}
+
+.subscription-benefits-wrapper,
+.subscription-policy-wrapper {
+  width: 100%;
+  margin: 0px;
+}
+
+.subscription-benefits-container,
+.subscription-policy-container {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.subscription-benefits {
+  background: var(--widget-details-box-bg-color);
+  border-radius: 5px;
+  display: grid;
+  padding: 15px;
+}
+
+.subscription-benefits-list {
+  padding-left: 15px;
+  padding-top: 10px;
+  margin: 0px;
+}
+
+.subscription-benefits-list-bullet {
+  margin: 0px;
+  list-style: disc;
+  color: var(--widget-details-box-text-color);
+  font-size: var(--widget-secondary-text-size);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.subscription-benefits-list-bullet-text {
+  position: relative;
+  left: -5px;
+  color: var(--widget-details-box-text-color);
+  font-size: var(--widget-secondary-text-size);
+  padding-bottom: 5px;
+}
+
+.subscription-policy {
+  background: var(--widget-details-box-bg-color);
+  border-radius: 8px;
+  display: grid;
+  padding: 15px;
+}
+
+.subscription-policy-text-header {
+  margin: 0px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--widget-details-box-text-color);
+  font-size: 16px;
+}
+
+.subscription-policy-text-main {
+  padding-top: 10px;
+  margin: 0px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 20px;
+  font-size: var(--widget-secondary-text-size);
+  color: var(--widget-details-box-text-color);
+}
+
+span.original-price {
+  text-decoration: line-through;
+}
+
+.selling-plans-grid-style .radio-label-input.selling-plan-radio-label {
+  display: none;
+}
+
+.tile-save-badge {
+  padding: 2px 12px;
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  color: var(--widget-discount-badge-text-color);
+  background-color: var(--widget-discount-badge-bg-color);
+  border-radius: var(--widget-discount-badge-border-radius);
+  font-size: var(--widget-primary-text-size);
+  font-weight: normal;
+  margin-left: 5px;
+}
+
+.preset-bundle-products-container h5 {
+  margin: 10px 0px;
+  font-size: 16px;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.preset-bundle-products-container .preset-bundle-products {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-left: 30px;
+  margin: 0px;
+}
+
+.preset-bundle-products-container .preset-bundle-products p {
+  margin: 0px;
+}
+
+.preset-bundle-products-container .preset-bundle-products a {
+  text-decoration: none;
+  color: #000;
+}
+
+.preset-bundle-products-container .preset-bundle-products a:hover {
+  text-decoration: underline;
+  text-decoration-color: #000;
+}

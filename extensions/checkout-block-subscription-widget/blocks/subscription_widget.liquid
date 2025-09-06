@@ -1,0 +1,46 @@
+{{ 'subscription-widget.css' | asset_url | stylesheet_tag }}
+
+
+{% if template == 'product' %}
+  <div
+    id="aioc_subscription_widget"
+    data-handle="{{ product.handle }}"
+    data-id="{{ product.id }}"
+    data-subscription-mode="tiles"
+  ></div>
+{% endif %}
+
+{%- assign product_data = product | json -%}
+
+<script>
+  window.SUBSCRIPTION_CONFIG = {
+    productData: {{ product_data | default: 'null' }},
+    oneTimePurchase: [
+      {% for variant in product.variants %}
+        {
+          id: {{ variant.id }},
+          one_time: {{ variant.metafields.recurlo_app.one_time_selling_plan | default: 0 }}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ],
+    initialVariantId: {{ product.selected_or_first_available_variant.id }},
+    subscriptionWidget: {{ shop.metafields.recurlo_app.subscription_general.subscription_widget | json }},
+    currencySymbolInApp: "{{ shop.metafields.recurlo_app.subscription_general.currency_symbol }}",
+    currencyInApp: "{{ shop.metafields.recurlo_app.subscription_general.currency }}",
+    moduleStatuses: `{{ shop.metafields.recurlo_app.shop_widgets | json }}`,
+    presetBundleProductData: {{ product.metafields.recurlo_app.preset_bundle_product_data | json }}
+  }
+</script>
+
+<script src="{{ 'subscription-widget-new.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Subscription Widget",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": []
+}
+{% endschema %}

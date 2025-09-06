@@ -1,0 +1,218 @@
+.orderedit-invoice {
+  margin: auto;
+  padding: 10px 30px 0 30px;
+  min-height: 600px;
+}
+
+.orderedit-invoice.orderedit {
+  width: 100%;
+}
+
+.orderedit-invoice * {
+  font-family: "Montserrat", sans-serif !important;
+  font-size: 13px;
+  box-sizing: border-box;
+  font-weight: 300;
+}
+
+.orderedit-invoice .header {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+}
+
+.orderedit-invoice .shop-title {
+  flex: 6;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.orderedit-invoice .to-uppercase {
+  text-transform: uppercase;
+}
+
+.shop-logo-container {
+  width: 225px;
+  height: 80px;
+  overflow: hidden;
+  position: relative;
+}
+
+.shop-logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  width: auto;
+}
+
+.orderedit-invoice .order-title {
+  flex: 4;
+  text-align: right;
+}
+
+.orderedit .order-title p {
+  font-size: 14px;
+}
+
+.orderedit-invoice p {
+  margin: 0 0 7px 0;
+}
+
+.orderedit-invoice .header p {
+  margin: 0;
+}
+
+.orderedit-invoice .customer-addresses {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: top;
+  margin-bottom: 16px;
+}
+
+.orderedit-invoice .shipping-address,
+.orderedit-invoice .billing-address,
+.orderedit-invoice .order-details {
+  flex-grow: 1;
+  flex-basis: 0;
+}
+
+.orderedit-invoice .subtitle-bold {
+  font-weight: bold;
+  margin: 0;
+  font-size: 13px;
+}
+
+.orderedit-invoice .address-detail,
+.orderedit-invoice .order-detail {
+  margin: 15px 0 0;
+  line-height: 1.5;
+}
+
+.orderedit-invoice .order-details {
+  text-align: right;
+}
+
+.orderedit-invoice .order-table-container {
+  margin-bottom: 32px;
+}
+
+.orderedit-invoice .table-wrapper {
+  overflow-x: auto;
+  border-radius: 0rem;
+}
+
+.orderedit-invoice .order-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+}
+
+.orderedit-invoice .table-header {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  background-color: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.orderedit-invoice .table-header.text-right {
+  text-align: right;
+}
+
+.orderedit-invoice .table-row {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.2s;
+}
+
+.orderedit-invoice .table-row:last-child {
+  border-bottom: none;
+}
+
+.orderedit-invoice .table-cell {
+  padding: 1rem;
+  color: #111827;
+  font-size: 0.875rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.orderedit-invoice .table-cell.text-right {
+  text-align: right;
+}
+
+.orderedit-invoice hr {
+  height: 1px;
+  border-bottom: 1px solid #e5e5e5;
+  margin: 0;
+}
+
+.orderedit-invoice .notes-and-pricing {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.orderedit-invoice .notes {
+  flex-grow: 1.5;
+  flex-basis: 0;
+}
+
+.orderedit-invoice .pricing {
+  flex-grow: 1;
+  flex-basis: 0;
+}
+
+.orderedit-invoice .pricing-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 16px 0;
+  page-break-inside: avoid;
+  text-align: right;
+}
+
+.orderedit-invoice .pricing-title {
+  flex: 1;
+}
+
+.orderedit-invoice .pricing-details {
+  flex: 1;
+}
+
+.orderedit-invoice .font-bold {
+  font-weight: 700;
+}
+
+.orderedit-invoice .footer {
+  margin-top: 80px;
+  margin-bottom: 40px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.orderedit-invoice .footer p {
+  margin: 0;
+  margin-bottom: 15px;
+}
+
+.orderedit-invoice a,
+.orderedit-invoice a:link,
+.orderedit-invoice a:visited {
+  color: #000;
+  font-weight: 300;
+  text-decoration: none;
+}

@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateSetupSettingsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('setup_settings', function (Blueprint $table) {
+            $table->id();
+            $table->integer('session_id')->nullable();
+            $table->text('setup_data')->nullable();
+            $table->boolean('hide_setup')->default(0)->nullable();
+            $table->timestamps();
+            $table->index('session_id');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('setup_settings');
+    }
+}

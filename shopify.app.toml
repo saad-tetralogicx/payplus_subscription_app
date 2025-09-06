@@ -1,0 +1,29 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "4399bd747ddba96f5393ac8a6212b7fd"
+name = "Test TLX Subscriptions Recurlo"
+handle = "test-tlx-subscriptions-recurlo"
+application_url = "https://unless-rolls-thank-resort.trycloudflare.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = "sandbox-tlx-subscriptions-recurlo.myshopify.com"
+include_config_on_deploy = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_checkout_branding_settings,read_customer_events,read_customer_payment_methods,read_customers,read_delivery_customizations,read_draft_orders,read_files,read_inventory,read_locations,read_own_subscription_contracts,read_payment_customizations,read_products,read_publications,read_purchase_options,read_shipping,read_themes,write_checkout_branding_settings,write_customers,write_delivery_customizations,write_discounts,write_draft_orders,write_files,write_order_edits,write_orders,write_own_subscription_contracts,write_payment_customizations,write_payment_terms,write_pixels,write_products,write_publications,write_purchase_options,write_shipping,write_themes"
+
+[auth]
+redirect_urls = [
+  "https://unless-rolls-thank-resort.trycloudflare.com/auth/callback",
+  "https://unless-rolls-thank-resort.trycloudflare.com/auth/shopify/callback",
+  "https://unless-rolls-thank-resort.trycloudflare.com/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2025-04"
+
+[pos]
+embedded = false

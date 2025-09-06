@@ -1,0 +1,39 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "51ec504e5922278b867d646d30e296a5"
+name = "Recurlo - Subscriptions App"
+handle = "recurlo-subscriptions-app"
+application_url = "https://app.recurlo.app/"
+embedded = true
+
+[webhooks]
+api_version = "2025-04"
+
+[webhooks.privacy_compliance]
+customer_deletion_url = "https://app.recurlo.app/api/webhooks/customers-redact"
+customer_data_request_url = "https://app.recurlo.app/api/webhooks/customers-data-request"
+shop_deletion_url = "https://app.recurlo.app/api/webhooks/shop-redact"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_checkout_branding_settings,read_customer_events,read_customer_payment_methods,read_customers,read_delivery_customizations,read_draft_orders,read_files,read_inventory,read_locations,read_own_subscription_contracts,read_payment_customizations,read_products,read_publications,read_purchase_options,read_shipping,read_themes,write_checkout_branding_settings,write_customers,write_delivery_customizations,write_discounts,write_draft_orders,write_files,write_order_edits,write_orders,write_own_subscription_contracts,write_payment_customizations,write_payment_terms,write_pixels,write_products,write_publications,write_purchase_options,write_shipping,write_themes"
+
+[auth]
+redirect_urls = [
+  "https://app.recurlo.app/auth/callback",
+  "https://app.recurlo.app/auth/shopify/callback",
+  "https://app.recurlo.app/api/auth/callback",
+  "https://app.recurlo.app/.shopify/graphiql/auth/callback"
+]
+
+[app_proxy]
+url = "https://app.recurlo.app/api/"
+subpath = "data"
+prefix = "a"
+
+[pos]
+embedded = false
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = false

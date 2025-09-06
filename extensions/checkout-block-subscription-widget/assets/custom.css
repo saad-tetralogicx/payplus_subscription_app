@@ -1,0 +1,692 @@
+.skeleton {
+  display: block !important;
+  background-color: #e0e0e0;
+  color: transparent;
+  border-radius: 4px;
+  width: 100px; /* adjust as needed */
+  height: 20px; /* adjust as needed */
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+
+.original___price {
+  text-decoration: line-through;
+  margin-right: 4px;
+}
+.price__updated {
+  display: flex !important;
+  align-items: center;
+}
+
+.alioc_netTerms__modal {
+  position: relative;
+  z-index: 10;
+  display: none;
+}
+
+#alioc_NetOverlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background-color: #333333c9;
+  width: 100%;
+  height: 100%;
+  display: none;
+  z-index: 999;
+}
+
+#alioc_NetMainContainer {
+  position: fixed;
+  top: 0px;
+  bottom: 0px;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  margin: 50px 100px;
+  padding: 40px;
+  display: none;
+  z-index: 999;
+  overflow: auto;
+}
+
+#alioc_NetMainContainer * {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.alioc_modalPanel {
+  position: relative;
+  transform: translateY(1rem); /* Initial translate-y-4 */
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: white;
+  padding: 20px 16px 16px; /* Top: 20px, Left/Right: 16px, Bottom: 16px */
+  text-align: left;
+  box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.05);
+  transition: opacity 300ms, transform 300ms;
+  opacity: 0;
+}
+
+@media (min-width: 640px) {
+  .alioc_modalPanel {
+    margin: 32px auto;
+    width: 1140px;
+    max-width: 1140px;
+    padding: 24px;
+  }
+}
+
+.alioc_NetHeaderWrapper {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  align-items: center;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.alioc_NetTitle {
+  color: #000 !important;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 32px;
+}
+
+.alioc_CloseNetPopup {
+  cursor: pointer;
+  width: 40px;
+  background: rgba(0, 0, 0, 0.05);
+  display: flex;
+  padding: 8px;
+  align-items: flex-start;
+  border: none !important;
+}
+
+.alioc_CloseNetPopup:hover {
+  background: rgb(0 0 0 / 15%);
+}
+
+.alioc_closeButton-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.alioc_closeButton-svg {
+  height: 24px;
+  width: 24px;
+}
+
+#alioc_NetContentWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  column-gap: 80px;
+}
+
+#alioc_NetLeftContent {
+  max-width: calc(100% - 12.5px);
+  flex: 2 2 400px;
+  min-width: 51%;
+}
+
+#alioc_NetRightContent {
+  max-width: calc(100% - 12.5px);
+  flex: 1 1 0;
+  min-width: 400px;
+  padding: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+#alioc_ExtraFieldsWrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  row-gap: 40px;
+  margin: 0 0 24px 0;
+}
+
+.alioc_extra-field {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+  position: relative;
+}
+
+.alioc_extra-field label,
+.alioc_shipping-field-wrapper label,
+.alioc_billing-field-wrapper label {
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.alioc_extra-field input,
+.alioc_extra-field textarea,
+.alioc_extra-field select,
+.alioc_shipping-field-wrapper input,
+.alioc_shipping-field-wrapper textarea,
+.alioc_shipping-field-wrapper select,
+.alioc_billing-field-wrapper input,
+.alioc_billing-field-wrapper textarea,
+.alioc_billing-field-wrapper select,
+#alioc_CustomerSavedAddressWrapper select,
+#alioc_ShippingRates {
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 14px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  font-size: 16px;
+  line-height: 16px;
+}
+
+#alioc_BillingAddressWrapper,
+#alioc_ShippingAddressWrapper,
+#alioc_ShippingRateWrapper {
+  margin: 48px 0;
+}
+
+#alioc_ShippingAddressHeader,
+#alioc_BillingAddressHeader {
+  font-size: 14px;
+  line-height: 16px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-weight: 400;
+  color: #000;
+}
+
+#alioc_ShippingFieldsWrapper,
+#alioc_BillingFieldsWrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  row-gap: 40px;
+  margin: 24px 0;
+}
+
+#alioc_CustomerSavedAddressWrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+}
+
+#alioc_NetContentWrapper select {
+  font-family: inherit;
+}
+
+.alioc_shipping-field-wrapper,
+.alioc_billing-field-wrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+}
+
+#alioc_ShippingRateHeader {
+  font-size: 14px;
+  line-height: 16px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+#alioc_ShippingRateWrapper * {
+  color: #000 !important;
+}
+
+#alioc_ShippingRateContainer {
+  display: flex;
+  gap: 16px;
+}
+
+#alioc_FetchShippingRates {
+  padding: 14px 24px;
+  border: 1px solid #000000;
+  background-color: white;
+  color: #000;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0em;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 210px;
+  cursor: pointer;
+  position: relative;
+}
+
+.alioc_shipping-rates-button-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+#alioc_ShippingSvgIcon {
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+}
+
+#alioc_NetShippingSelectWrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.alioc_disable #alioc_NetShippingSelectLabel {
+  color: rgba(0, 0, 0, 0.5) !important;
+}
+
+#alioc_NetShippingSelectLabel {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0em;
+  text-align: left;
+  margin-top: -25px;
+  margin-bottom: 8px;
+}
+
+.alioc_disable #alioc_ShippingRates {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.alioc_disable {
+  cursor: not-allowed;
+}
+
+#alioc_SameBillingAddressWrapper {
+  width: fit-content;
+  display: flex;
+  column-gap: 5px;
+  align-items: center;
+}
+
+#alioc_SameBillingAddress {
+  width: 18px;
+  height: 18px;
+}
+
+#alioc_SameBillingAddress {
+  accent-color: #000000;
+}
+
+#alioc_NetRightContent {
+  max-width: calc(100% - 12.5px);
+  flex: 1 1 0;
+  min-width: 400px;
+  padding: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+#alioc_OrderHeader {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  margin-bottom: 16px;
+}
+
+#alioc_NetCartItemsWrapper {
+  max-height: 500px;
+  overflow: auto;
+  margin: 0 -24px;
+  padding: 0 24px;
+}
+
+.alioc_net-cart-item {
+  padding: 24px 0;
+  box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  column-gap: 24px;
+  flex-wrap: nowrap;
+}
+
+.alioc_net-cart-item-quantity {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.alioc_net-cart-item-image {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.alioc_net-cart-item-info-wrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 4px;
+  flex: 1;
+}
+
+.alioc_net-cart-item-title {
+  color: #000 !important;
+}
+
+.alioc_net-cart-item-price {
+  font-weight: 700;
+  color: #000 !important;
+}
+
+#alioc_NetCartFooter {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  margin: 0 -24px;
+  padding-bottom: 0;
+}
+
+#alioc_NetCartTotalInfoWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.alioc_net-cart-total-info-items {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#alioc_NetCartShippingValueWrapper {
+  display: none;
+}
+
+#alioc_NetCartTotalWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #000000;
+  margin-top: 12px;
+  padding-top: 16px;
+}
+
+#alioc_NetCartTotalWrapper * {
+  font-weight: 700;
+  color: #000 !important;
+}
+
+#alioc_NetCartTotalValueWrapper {
+  position: relative;
+}
+
+#alioc_NetCrossOutTotalValue {
+  margin-right: 8px;
+  color: rgba(0, 0, 0, 0.5) !important;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: line-through;
+}
+
+#alioc_NetPlaceOrder {
+  padding: 14px 0px;
+  min-width: 320px;
+  position: relative;
+  font-size: 15px;
+  line-height: 20px;
+  background: #000;
+  color: white;
+  cursor: pointer;
+  border: none !important;
+}
+
+.alioc_loader-wrapper,
+.alioc_loader-wrapper-fetch-shipping-rates {
+  display: none;
+  position: absolute;
+  left: 50%;
+}
+
+.alioc_show-loader-spinner {
+  display: block !important;
+  border: 4px solid black;
+  border-top-color: rgb(255 255 255);
+  border-left-color: rgb(255 255 255);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  animation: aliocLoadingSpinner 0.7s infinite linear;
+  -webkit-animation: aliocLoadingSpinner 0.7s infinite linear;
+  position: relative;
+  left: -50%;
+}
+
+@keyframes aliocLoadingSpinner {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.alioc_loader-button-label {
+  color: white !important;
+}
+
+.alioc_toastWrapper {
+  display: none;
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #16a34a; /* green-600 */
+  color: white;
+  font-weight: bold;
+  padding: 0.75rem 2rem;
+  box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.1);
+  display: none;
+  z-index: 9999;
+}
+
+/* ----------------------------------- TIERED PRICING TABLE ----------------------------------- */
+
+/* Table container styling */
+.pricing-table {
+  width: 100%;
+  background-color: #f3f4f6;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  overflow: hidden;
+}
+
+/* Header row styling */
+.pricing-table-header {
+  background-color: #e5e7eb;
+  text-align: left;
+  font-size: 14px;
+  color: #4b5563;
+  font-weight: 600;
+}
+
+.pricing-table-header th {
+  padding: 12px 16px;
+}
+
+/* Data row styling */
+.pricing-table-row {
+  border-top: 1px solid #d1d5db;
+}
+
+.pricing-table-row td {
+  padding: 8px 16px;
+}
+
+/* Row hover effect */
+.pricing-table-row:hover {
+  background-color: #f9fafb;
+}
+
+/* ----------------------------------- WHOLESALE FORM ----------------------------------- */
+
+#alioc_MainContainer {
+  margin: 40px auto;
+  max-width: 640px;
+}
+
+#alioc_MainHeader {
+  margin: 40px 0 0 0;
+}
+
+.alioc_text-center {
+  text-align: center;
+}
+
+#alioc_LoggedInMessage,
+#alioc_DisabledSignupFormMessage,
+#alioc_HelpTextWrapper {
+  margin: 40px 0;
+}
+
+.alioc_secondary-text {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+.alioc_secondary-header {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+#alioc_PrimaryContactFieldsWrapper,
+#alioc_BusinessDetailFieldsWrapper,
+#alioc_OtherDetailFieldsWrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  row-gap: 32px;
+  margin-top: 16px;
+}
+
+.alioc_signup-field {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+}
+
+.alioc_signup-field label {
+  font-size: 14px;
+}
+
+.alioc_signup-field input,
+.alioc_signup-field select,
+.alioc_file-upload-input-button-wrapper {
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  font-size: 16px;
+  line-height: 16px;
+  font-family: inherit;
+}
+
+#alioc_BusinessDetailWrapper {
+  margin-top: 40px;
+}
+
+#alioc_SubmitButtonWrapper {
+  margin-top: 40px;
+  text-align: center;
+  position: relative;
+}
+
+#alioc_SubmitButton {
+  background: #000000;
+  color: white;
+  padding: 14px 0px;
+  min-width: 320px;
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+}
+
+.loader-wrapper {
+  display: none;
+  position: absolute;
+  left: 50%;
+}
+
+.show-loader-spinner {
+  display: block !important;
+  border: 4px solid white;
+  border-top-color: rgba(0, 0, 0, 0);
+  border-left-color: rgba(0, 0, 0, 0);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  animation: loadingSpinner 0.7s infinite linear;
+  -webkit-animation: loadingSpinner 0.7s infinite linear;
+  position: relative;
+  left: -50%;
+}
+
+#alioc_ToastWrapper {
+  display: none;
+  position: fixed;
+  background: rgb(220 38 38);
+  width: auto;
+  bottom: 20px;
+  left: 51%;
+  transform: translate(-50%, 0);
+  color: white;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  padding: 12px 32px;
+  z-index: 9999999999;
+  font-weight: bold;
+}
+
+#alioc_ToastMessage {
+  margin-right: 5px;
+}
+
+#alioc_SuccessMessageWrapper {
+  padding: 56px 40px;
+  display: none;
+  background: rgba(0, 0, 0, 0.05);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 400px;
+  text-align: center;
+  margin: 100px auto;
+  row-gap: 32px;
+}
+
+#alioc_SuccessMessageWrapper,
+#alioc_NotEnabledMessageWrapper {
+  padding: 56px 40px;
+  display: none;
+  background: rgba(0, 0, 0, 0.05);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 400px;
+  text-align: center;
+  margin: 100px auto;
+  row-gap: 32px;
+}

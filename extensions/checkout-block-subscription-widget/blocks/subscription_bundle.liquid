@@ -1,0 +1,152 @@
+{{ 'subscription-bundle.css' | asset_url | stylesheet_tag }}
+
+<div class="alioc-subscription-bundle">
+  <div class="alioc-bundle-header-wrapper">
+    <div class="alioc-bundle-image-container-wrapper">
+      <div class="alioc-bundle-image-container">
+        <img
+          class="alioc-bundle-image"
+          id="alioc-bundle-image"
+          src="https://cdn.shopify.com/s/files/1/0533/2089/5880/products/subscription-bundle-image_300x300.png?v=1634130000"
+          width=""
+          height=""
+        >
+      </div>
+      <div class="alioc-bundle-title-wrapper">
+        <strong>
+          <h1 class="alioc-bundle-title" id="bundle-title">Build your own custom bundle and save!</h1>
+        </strong>
+      </div>
+      <p class="alioc-bundle-description" id="bundle-description">
+        Select your favourites and curate a personalised bundle to help you fuel better.
+      </p>
+    </div>
+    <div class="alioc-frequency-size-selector">
+      <h2 class="alioc-h2 alioc-frequency-size-selector-label">Choose Your Order Frequency:</h2>
+      <div class="alioc-frequency-selector">
+        <button
+          class="alioc-frequency-selector-btn alioc-frequency-selector-btn-outline"
+          id=""
+        >
+          One-Time Purchase
+        </button>
+        <button
+          class="alioc-frequency-selector-btn alioc-frequency-selector-btn-selected"
+          id="alioc-btn-default-subscription"
+        >
+          Every 2 weeks</button
+        ><button
+          class="alioc-frequency-selector-btn alioc-frequency-selector-btn-outline"
+          id=""
+        >
+          Every 4 weeks</button
+        ><button
+          class="alioc-frequency-selector-btn alioc-frequency-selector-btn-outline"
+          id=""
+        >
+          Every 6 weeks
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="alioc-bundle-select-product-title-wrapper">
+    <h2 class="alioc-bundle-select-product-title">What would you like in your bundle?</h2>
+  </div>
+
+  <div class="listing-container">
+    <div class="alioc-category-list-container"></div>
+  </div>
+
+  <div class="footer-description-wrapper">
+    <p class="alioc-bundle-footer-description"></p>
+  </div>
+
+  <div class="alioc-bundle-footer">
+    <div style="padding: 16px">
+      <div class="alioc-display-selected-products">
+        <div class="selected-products-toggle"></div>
+        <div class="alioc-selected-products"></div>
+      </div>
+      <div class="alioc-bundle-progress-bar-container">
+        <div style="position: relative">
+          <div class="alioc-progress-range-bar">
+            <div class="alioc-progress-range-milestone-container">
+              <div class="chart-container">
+                <div class="alioc-progress-range-line-container">
+                  <div class="alioc-progress-range-line"></div>
+                  <div
+                    class="alioc-progress-range-line left"
+                    style="width: 0%; max-width: 102%"
+                  ></div>
+                </div>
+                <div class="dot-container">
+                  <div class="milestones milestone__25" style="left: 100%">
+                    <div
+                      class="alioc-progress-range-dot"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+              <div class="label-container">
+                <div class="milestones" style="left: 100%">
+                  <div class="label"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br>
+      </div>
+      <div
+        class="alioc-add-to-cart-btn-wrapper"
+      >
+        <button
+          class="alioc-btn-add-to-cart"
+          disabled
+        >
+          <svg class="alioc-spinner-default alioc-spinner-size-sm" viewBox="0 0 50 50">
+            <circle stroke="#fff" class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+          </svg>
+          <div class="alioc-bundle-cart-btn-text-container">
+            <div class="alioc-display-saved-total">
+              <p
+                class="alioc-bundle-total-label-disabled bundle_total_label"
+              >
+                Total: $0.00
+              </p>
+              <p
+                class="alioc-bundle-total-label-disabled bundle_total_save_label"
+              >
+                (SAVED $0.00)
+              </p>
+            </div>
+            <div class="alioc-bundle-add-to-cart-text">Add to cart</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.SUBSCRIPTION_BUNDLE = {
+    subscriptionBundle: {{ product.metafields.recurlo_app.build_your_bundle_product_data | json }},
+    subscriptionBundleProduct: {{ product | json }},
+    moduleStatuses: `{{ shop.metafields.recurlo_app.shop_widgets | json }}`,
+    subscriptionWidget: {{ shop.metafields.recurlo_app.build_your_bundle_product_data.subscription_widget | json }},
+  }
+</script>
+
+<script src="{{ 'subscription-bundle.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Subscription Bundle",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": []
+}
+{% endschema %}

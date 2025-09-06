@@ -1,0 +1,48 @@
+<div id="aliocCustomerPortal">
+  {% liquid
+    render 'vite-tag' with 'theme.css'
+    render 'vite-tag' with 'theme.jsx'
+  %}
+</div>
+
+{%- assign customer_id = customer.id | default: null -%}
+{%- assign shop_domain = shop.permanent_domain | default: '' -%}
+{%- assign currency_symbol = cart.currency.symbol | default: '' -%}
+
+<script>
+  // Pass Liquid variables to JavaScript
+  window.CUSTOMER_PORTAL_CONFIG = {
+    customerId: {{ customer_id }},
+    firstName: "{{ customer.first_name | default: '' }}",
+    lastName: "{{ customer.last_name | default: '' }}",
+    email: "{{ customer.email | default: '' }}",
+    shopDomain: "{{ shop_domain }}",
+    currency: {
+        symbol: "{{ currency_symbol }}"
+      },
+    storeLanguage: "{{ localization.language.iso_code | default: '' }}",
+    last_order: {
+      id: "{{ customer.last_order.id | default: '' }}",
+      order_number: "{{ customer.last_order.order_number | default: '' }}",
+      created_at: "{{- customer.last_order.created_at | date: '%a, %b %d, %y' -}}",
+      line_items: '{{ customer.last_order.line_items | json }}',
+    }
+  };
+
+  // Get the element with the main tag
+  const main = document.querySelector('main');
+
+  // Check if the main element exists and contains a child with the class 'action-item'
+  if (main) {
+    // Add zIndex style to the main element
+    main.style.zIndex = '2';
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Customer portal",
+  "target": "section",
+  "settings": []
+}
+{% endschema %}
